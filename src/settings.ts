@@ -1,36 +1,35 @@
-import {App, PluginSettingTab, Setting} from "obsidian";
-import MyPlugin from "./main";
+import { App, PluginSettingTab, Setting } from "obsidian";
+import type PlainCopyPlugin from "./main";
 
-export interface MyPluginSettings {
-	mySetting: string;
+export interface PlainCopyPluginSettings {
+	enablePlainTextCopy: boolean;
 }
 
-export const DEFAULT_SETTINGS: MyPluginSettings = {
-	mySetting: 'default'
-}
+export const DEFAULT_SETTINGS: PlainCopyPluginSettings = {
+	enablePlainTextCopy: true,
+};
 
-export class SampleSettingTab extends PluginSettingTab {
-	plugin: MyPlugin;
+export class PlainCopySettingTab extends PluginSettingTab {
+	plugin: PlainCopyPlugin;
 
-	constructor(app: App, plugin: MyPlugin) {
+	constructor(app: App, plugin: PlainCopyPlugin) {
 		super(app, plugin);
 		this.plugin = plugin;
 	}
 
 	display(): void {
-		const {containerEl} = this;
-
+		const { containerEl } = this;
 		containerEl.empty();
 
 		new Setting(containerEl)
-			.setName('Settings #1')
-			.setDesc('It\'s a secret')
-			.addText(text => text
-				.setPlaceholder('Enter your secret')
-				.setValue(this.plugin.settings.mySetting)
-				.onChange(async (value) => {
-					this.plugin.settings.mySetting = value;
-					await this.plugin.saveSettings();
-				}));
+			.setName("Enable plain text copy")
+			.setDesc("Force copy operations in the Markdown editor to write plain text only.")
+			.addToggle((toggle) =>
+				toggle
+					.setValue(this.plugin.settings.enablePlainTextCopy)
+					.onChange(async (value) => {
+						await this.plugin.setPlainTextCopyEnabled(value);
+					}),
+			);
 	}
 }

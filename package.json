@@ -1,7 +1,7 @@
 {
-	"name": "obsidian-sample-plugin",
+	"name": "obsidian-plain-copy",
 	"version": "1.0.0",
-	"description": "This is a sample plugin for Obsidian (https://obsidian.md)",
+	"description": "Copy selected text from the Obsidian Markdown editor as plain text only.",
 	"main": "main.js",
 	"type": "module",
 	"scripts": {
