@@ -20,6 +20,7 @@ export function registerPlainTextCopy(plugin: PlainCopyPlugin): void {
 			return;
 		}
 
+		event.clipboardData.clearData();
 		event.clipboardData.setData("text/plain", selectedText);
 		event.preventDefault();
 	});
