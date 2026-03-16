@@ -24,6 +24,21 @@ npm run dev
 npm run build
 ```
 
+## Install to local vault
+
+Use `make install` with your local plugins directory:
+
+```bash
+make install OBSIDIAN_PLUGINS_DIR="/path/to/your/vault/.obsidian/plugins"
+```
+
+If you use the same vault often, create `Makefile.local` from the example and set `OBSIDIAN_PLUGINS_DIR` there:
+
+```bash
+cp Makefile.local.example Makefile.local
+make install
+```
+
 ## Release checklist
 
 1. Update `manifest.json` version.
