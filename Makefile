@@ -1,10 +1,16 @@
 PLUGIN_ID := obsidian-plain-copy
 OBSIDIAN_PLUGINS_DIR ?=
-OBSIDIAN_PLUGIN_DIR := $(OBSIDIAN_PLUGINS_DIR)/$(PLUGIN_ID)
+OBSIDIAN_PLUGIN_DIR = $(OBSIDIAN_PLUGINS_DIR)/$(PLUGIN_ID)
 
 -include Makefile.local
 
-.PHONY: build install
+.PHONY: deps dev build install
+
+deps:
+	npm install
+
+dev:
+	npm run dev
 
 build:
 	npm run build

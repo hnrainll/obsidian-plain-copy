@@ -14,14 +14,17 @@
 ## Development
 
 ```bash
-npm install
-npm run dev
+make deps
+make dev
 ```
+
+`make deps` runs `npm install`.
+`make dev` runs `npm run dev`.
 
 ## Build
 
 ```bash
-npm run build
+make build
 ```
 
 ## Install to local vault
